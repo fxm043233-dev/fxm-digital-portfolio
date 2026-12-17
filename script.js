@@ -51,6 +51,24 @@ if ("IntersectionObserver" in window) {
   });
 }
 
+// Subtle pointer-responsive 3D tilt for the hero illustration (desktop only).
+const heroVisual = document.querySelector(".hero-visual");
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const finePointer = window.matchMedia("(pointer: fine)");
+
+if (heroVisual && !motionPreference.matches && finePointer.matches) {
+  heroVisual.style.transition = "transform 180ms ease-out";
+  heroVisual.addEventListener("pointermove", (event) => {
+    const bounds = heroVisual.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    heroVisual.style.transform = `rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+  });
+  heroVisual.addEventListener("pointerleave", () => {
+    heroVisual.style.transform = "rotateX(0deg) rotateY(0deg)";
+  });
+}
+
 // WhatsApp enquiry link. Confirm this remains the official FXM business number before launch.
 const whatsappButton = document.getElementById("whatsapp-link");
 const whatsappNumber = "2347065500711";
