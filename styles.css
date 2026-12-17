@@ -112,7 +112,7 @@ p { color: var(--silver); }
 .project-image { min-height: 235px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 17px; overflow: hidden; position: relative; border: 1px solid rgba(192,199,209,.16); border-radius: 7px; background-color: #12365b; isolation: isolate; }
 .project-image::before,.project-image::after { content: ""; position: absolute; z-index: -1; inset: 0; }
 .project-image::after { background: linear-gradient(180deg, rgba(3,17,33,.08), rgba(3,17,33,.75)); }
-.project-travel::before { background: radial-gradient(circle at 70% 25%, rgba(116,183,231,.75), transparent 25%), linear-gradient(130deg, #286a9b, #0b294b 60%, #06172c); }
+.project-travel::before { background: linear-gradient(180deg, rgba(3,17,33,.08), rgba(3,17,33,.42)), url('https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1400&q=85') center 52% / cover no-repeat; transform: scale(1.02); }
 .project-furniture::before { background: radial-gradient(ellipse at 50% 80%, #9c866c, transparent 38%), linear-gradient(135deg, #786a5c, #273d50 60%, #10263c); }
 .project-textile::before { background: repeating-linear-gradient(135deg, rgba(160,197,224,.13) 0 2px, transparent 2px 13px), linear-gradient(135deg, #1b5684, #0a203a); }
 .project-image-label { padding: 6px 9px; border: 1px solid rgba(255,255,255,.35); border-radius: 3px; color: white; font-size: .58rem; font-weight: 700; letter-spacing: .14em; }
