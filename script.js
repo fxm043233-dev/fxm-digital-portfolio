@@ -69,6 +69,41 @@ if (heroVisual && !motionPreference.matches && finePointer.matches) {
   });
 }
 
+// Animate factual FXM capability figures once they enter the viewport.
+const impactNumbers = document.querySelectorAll(".impact-number[data-count]");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const animateImpactNumber = (element) => {
+  const target = Number(element.dataset.count);
+  if (!Number.isFinite(target)) return;
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    element.textContent = String(target);
+    return;
+  }
+  const duration = 900;
+  const start = performance.now();
+  const tick = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    element.textContent = String(Math.round(target * eased));
+    if (progress < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+};
+
+if (impactNumbers.length && "IntersectionObserver" in window && !reduceMotion) {
+  const impactObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        animateImpactNumber(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  impactNumbers.forEach((number) => impactObserver.observe(number));
+} else {
+  impactNumbers.forEach(animateImpactNumber);
+}
+
 // WhatsApp enquiry link. Confirm this remains the official FXM business number before launch.
 const whatsappButton = document.getElementById("whatsapp-link");
 const whatsappNumber = "2347065500711";
