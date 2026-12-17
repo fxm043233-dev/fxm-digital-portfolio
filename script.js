@@ -124,3 +124,37 @@ const hideLoader = () => {
 };
 window.addEventListener("load", hideLoader, { once: true });
 window.setTimeout(hideLoader, 3500);
+
+
+// Turn the project enquiry into a WhatsApp message for the visitor to review.
+const enquiryForm = document.getElementById("enquiry-form");
+const formStatus = document.getElementById("form-status");
+
+if (enquiryForm) {
+  enquiryForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!enquiryForm.reportValidity()) return;
+
+    const formData = new FormData(enquiryForm);
+    const fields = [
+      ["Name", formData.get("name")],
+      ["Business / organisation", formData.get("business") || "Not provided"],
+      ["Email", formData.get("email")],
+      ["Country", formData.get("country")],
+      ["Service", formData.get("service")],
+      ["Estimated budget", formData.get("budget") || "Not sure yet"],
+      ["Project details", formData.get("details")]
+    ];
+    const message = [
+      "Hello FXM Digital Services, I would like to make a project enquiry.",
+      "",
+      ...fields.map(([label, value]) => label + ": " + String(value).trim())
+    ].join("\\n");
+    const whatsappUrl = "https://wa.me/2347065500711?text=" + encodeURIComponent(message);
+
+    if (formStatus) {
+      formStatus.textContent = "Your enquiry is ready. WhatsApp will open so you can review and send it.";
+    }
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  });
+}
