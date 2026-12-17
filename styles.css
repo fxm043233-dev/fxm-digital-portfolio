@@ -334,3 +334,6 @@ p { color: var(--silver); }
 @media(prefers-reduced-motion:reduce) {
   .enquiry-form { scroll-behavior:auto; }
 }
+
+/* Privacy policy footer link */
+.footer-bottom a{color:#b9c8d9;text-decoration:none;transition:color .2s ease}.footer-bottom a:hover,.footer-bottom a:focus-visible{color:#fff}
