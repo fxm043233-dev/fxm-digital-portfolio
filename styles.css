@@ -113,6 +113,10 @@ p { color: var(--silver); }
 .package-featured { border-color: rgba(121,175,233,.65); background: linear-gradient(160deg, rgba(20,86,160,.27), rgba(11,35,65,.9)); box-shadow: 0 16px 40px rgba(0,0,0,.16); }
 .package-tag { color: #8bb9e8; font-size: .62rem; font-weight: 800; letter-spacing: .16em; }
 .package-card h3 { margin-top: 15px; font-size: 1.35rem; }
+
+.package-price { display: flex; flex-direction: column; gap: 5px; margin-top: 15px; padding: 13px 14px; border: 1px solid rgba(131,181,232,.22); border-radius: 5px; background: rgba(20,86,160,.12); }
+.package-price strong { color: #fff; font: 800 1.2rem var(--font-heading); letter-spacing: -.02em; }
+.package-price span { color: #aebccd; font-size: .7rem; }
 .package-for { min-height: 54px; margin-top: 8px; color: #aebccd; font-size: .82rem; line-height: 1.65; }
 .package-card ul { display: grid; gap: 12px; margin: 22px 0 27px; padding: 0; list-style: none; }
 .package-card li { position: relative; padding-left: 22px; color: #d2dbe6; font-size: .8rem; line-height: 1.55; }
