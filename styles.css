@@ -304,3 +304,33 @@ p { color: var(--silver); }
   .loader-bar span { animation:none; transform:scaleX(1); }
   .service-card:hover .service-icon, .service-card:focus-within .service-icon { transform:none; }
 }
+
+
+/* International project enquiry form */
+.contact-inner { text-align:left; }
+.contact-inner > .contact-overline, .contact-inner > h2, .contact-inner > .contact-copy,
+.contact-inner > .contact-small { align-self:center; text-align:center; }
+.enquiry-form { width:min(100%,820px); margin:38px auto 0; padding:clamp(22px,4vw,38px); border:1px solid rgba(174,205,235,.2); border-radius:10px; background:linear-gradient(145deg,rgba(9,34,61,.88),rgba(3,17,33,.94)); box-shadow:0 25px 70px rgba(0,0,0,.2); text-align:left; }
+.form-heading > span { color:#9bc9f3; font-size:.68rem; font-weight:800; letter-spacing:.16em; }
+.form-heading p { margin-top:8px; color:#b5c4d5; font-size:.85rem; line-height:1.7; }
+.form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:19px 16px; margin-top:25px; }
+.form-grid label { display:flex; flex-direction:column; gap:8px; color:#eaf2fa; font-size:.78rem; font-weight:700; }
+.form-grid input,.form-grid select,.form-grid textarea { width:100%; min-height:49px; padding:13px 14px; border:1px solid rgba(174,205,235,.25); border-radius:5px; outline:none; background:#071b31; color:#f5f8fc; font:500 .86rem var(--font-body); }
+.form-grid textarea { min-height:130px; resize:vertical; line-height:1.65; }
+.form-grid input::placeholder,.form-grid textarea::placeholder { color:#8296ad; }
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus { border-color:#8fc2f2; box-shadow:0 0 0 3px rgba(143,194,242,.12); }
+.form-grid select { color-scheme:dark; }
+.form-full { grid-column:1/-1; }
+.enquiry-submit { margin-top:24px; cursor:pointer; }
+.form-note,.form-status { margin-top:13px; color:#9eb1c6; font-size:.72rem; line-height:1.7; }
+.form-status { color:#c5e3ff; }
+.contact-direct { margin-top:19px; align-self:center; text-align:center; }
+@media(max-width:600px) {
+  .form-grid { grid-template-columns:1fr; gap:15px; }
+  .form-full { grid-column:auto; }
+  .enquiry-form { margin-top:28px; padding:21px 17px; }
+  .enquiry-submit { width:100%; justify-content:center; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .enquiry-form { scroll-behavior:auto; }
+}
