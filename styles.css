@@ -106,6 +106,20 @@ p { color: var(--silver); }
 .service-card li::before { content: "—"; color: #7eb5eb; margin-right: 9px; }
 .additional-services { display: grid; grid-template-columns: .7fr 1.3fr; gap: 35px; align-items: center; margin-top: 22px; padding: 25px 30px; border: 1px solid var(--line); border-radius: 7px; background: rgba(4,19,38,.45); }
 .additional-kicker { font-size: .6rem; }.additional-services h3 { margin-top: 5px; font-size: 1.15rem; }.additional-services p { font-size: .86rem; line-height: 1.8; }
+
+.packages-section { background: linear-gradient(180deg, rgba(10,35,63,.55), rgba(4,19,38,.35)); border-block: 1px solid var(--line); }
+.packages-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 38px; align-items: stretch; }
+.package-card { display: flex; flex-direction: column; min-width: 0; padding: 29px 25px; border: 1px solid var(--line); border-radius: 7px; background: rgba(11,35,65,.72); }
+.package-featured { border-color: rgba(121,175,233,.65); background: linear-gradient(160deg, rgba(20,86,160,.27), rgba(11,35,65,.9)); box-shadow: 0 16px 40px rgba(0,0,0,.16); }
+.package-tag { color: #8bb9e8; font-size: .62rem; font-weight: 800; letter-spacing: .16em; }
+.package-card h3 { margin-top: 15px; font-size: 1.35rem; }
+.package-for { min-height: 54px; margin-top: 8px; color: #aebccd; font-size: .82rem; line-height: 1.65; }
+.package-card ul { display: grid; gap: 12px; margin: 22px 0 27px; padding: 0; list-style: none; }
+.package-card li { position: relative; padding-left: 22px; color: #d2dbe6; font-size: .8rem; line-height: 1.55; }
+.package-card li::before { content: "✓"; position: absolute; left: 0; color: #83b5e8; font-weight: 800; }
+.package-link { display: inline-flex; gap: 9px; align-items: center; margin-top: auto; padding-top: 17px; border-top: 1px solid var(--line); color: #a6d0f7; font-size: .82rem; font-weight: 700; }
+.package-disclaimer { max-width: 900px; margin-top: 22px; color: #8f9caf; font-size: .73rem; line-height: 1.75; }
+
 .work-section { background: rgba(4,19,38,.45); }
 .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .project-card { min-width: 0; }
