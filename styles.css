@@ -206,3 +206,59 @@ p { color: var(--silver); }
   *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Premium 3D depth and motion */
+.hero-visual { perspective: 1100px; transform-style: preserve-3d; }
+.visual-window {
+  transform: rotateY(-9deg) rotateX(4deg) rotateZ(-2deg);
+  transform-style: preserve-3d;
+  animation: fxm-window-float 7s ease-in-out infinite;
+  will-change: transform;
+}
+.visual-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgba(255,255,255,.12), transparent 34%, transparent 68%, rgba(121,175,233,.07));
+  transform: translateZ(2px);
+}
+.visual-orbit { animation: fxm-orbit-turn 28s linear infinite; transform-style: preserve-3d; }
+.orbit-two { animation-direction: reverse; animation-duration: 36s; }
+.floating-chip { transform: translateZ(35px); animation: fxm-chip-float 5s ease-in-out infinite; }
+.chip-bottom { animation-delay: -2.2s; }
+.service-card, .package-card, .project-card {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+.service-card, .package-card {
+  transition: transform .38s cubic-bezier(.2,.75,.25,1), border-color .3s ease, box-shadow .38s ease, background .3s ease;
+}
+.service-card:hover, .package-card:hover {
+  transform: perspective(1000px) translateY(-8px) rotateX(2deg) rotateY(-1.5deg);
+  box-shadow: 0 24px 55px rgba(0,0,0,.24), 0 0 0 1px rgba(121,175,233,.08);
+}
+.project-image { perspective: 900px; transform-style: preserve-3d; transition: transform .4s ease, box-shadow .4s ease; }
+.project-image::before { transition: transform .7s cubic-bezier(.2,.75,.25,1); }
+.project-card:hover .project-image { transform: perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-5px); box-shadow: 0 22px 48px rgba(0,0,0,.3); }
+.project-card:hover .project-image::before { transform: scale(1.09); }
+.button { transform: translateZ(0); }
+.button:hover { transform: translateY(-3px) perspective(600px) rotateX(2deg); }
+@keyframes fxm-window-float {
+  0%,100% { transform: translateY(0) rotateY(-9deg) rotateX(4deg) rotateZ(-2deg); }
+  50% { transform: translateY(-12px) rotateY(-5deg) rotateX(2deg) rotateZ(-1deg); }
+}
+@keyframes fxm-orbit-turn {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+@keyframes fxm-chip-float {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+@media (max-width: 760px) {
+  .visual-window { animation-duration: 8s; }
+  .service-card:hover, .package-card:hover, .project-card:hover .project-image {
+    transform: translateY(-3px);
+  }
+}
