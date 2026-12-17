@@ -262,3 +262,45 @@ p { color: var(--silver); }
     transform: translateY(-3px);
   }
 }
+
+
+/* FXM premium experience: capability counters, service icon motion and feedback */
+.impact-section { position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 0%, rgba(28,91,151,.22), transparent 62%); border-block: 1px solid var(--line); }
+.impact-heading { display:flex; align-items:end; justify-content:space-between; gap:32px; margin-bottom:36px; }
+.impact-heading h2 { max-width:650px; }
+.impact-heading p { max-width:390px; color:#aebccd; font-size:.86rem; line-height:1.8; }
+.impact-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.impact-card { padding:27px 25px; border:1px solid var(--line); border-radius:7px; background:linear-gradient(145deg,rgba(15,48,82,.68),rgba(4,19,38,.72)); }
+.impact-number { color:#fff; font:800 clamp(2.8rem,5vw,4.3rem)/1 var(--font-heading); letter-spacing:-.06em; }
+.impact-suffix { display:inline-block; margin-left:7px; color:#8fc2f2; font-size:.78rem; font-weight:700; }
+.impact-card p { margin-top:16px; color:#aebccd; font-size:.82rem; line-height:1.75; }
+.feedback-section { position:relative; overflow:hidden; background:linear-gradient(110deg,rgba(10,39,72,.94),rgba(5,22,42,.96)); border-block:1px solid var(--line); }
+.feedback-inner { display:grid; grid-template-columns:.75fr 1.25fr; gap:24px 55px; align-items:center; }
+.feedback-inner .section-label { align-self:start; margin:0; }
+.feedback-copy { max-width:720px; }
+.feedback-copy p { margin-top:17px; color:#b5c4d5; font-size:.94rem; line-height:1.85; }
+.feedback-copy .text-link { margin-top:22px; }
+.feedback-mark { position:absolute; right:5%; bottom:-105px; color:rgba(135,185,235,.09); font:800 22rem/1 Georgia,serif; pointer-events:none; }
+.service-card .service-icon { transition: transform .55s cubic-bezier(.2,.8,.2,1), color .3s ease, background .3s ease, box-shadow .3s ease; transform-style:preserve-3d; }
+.service-card:hover .service-icon, .service-card:focus-within .service-icon { transform: translateY(-4px) rotateY(180deg) scale(1.08); color:#fff; background:rgba(74,143,211,.18); box-shadow:0 8px 24px rgba(44,120,194,.2); }
+.page-loader { transition: opacity .55s ease, visibility .55s ease; }
+.loader-brand { text-shadow:0 0 35px rgba(106,171,231,.28); }
+.loader-bar { overflow:hidden; }
+.loader-bar span { transform-origin:left; animation:fxm-loader-progress 1.5s cubic-bezier(.4,0,.2,1) infinite; }
+@keyframes fxm-loader-progress { 0% { transform:translateX(-105%) scaleX(.25); } 55% { transform:translateX(5%) scaleX(.85); } 100% { transform:translateX(115%) scaleX(.25); } }
+@media (max-width:760px) {
+  .impact-heading { align-items:flex-start; flex-direction:column; gap:13px; }
+  .impact-grid { grid-template-columns:1fr; }
+  .impact-card { padding:22px; }
+  .feedback-inner { grid-template-columns:1fr; gap:22px; }
+  .feedback-mark { right:-12px; bottom:-95px; font-size:15rem; }
+  .main-nav a { min-height:44px; display:flex; align-items:center; }
+  .button, .package-link, .project-link, .text-link { min-height:44px; }
+  .packages-grid { grid-template-columns:1fr; }
+  .package-for { min-height:0; }
+  .hero-visual { touch-action:pan-y; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .loader-bar span { animation:none; transform:scaleX(1); }
+  .service-card:hover .service-icon, .service-card:focus-within .service-icon { transform:none; }
+}
