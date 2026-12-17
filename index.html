@@ -522,8 +522,40 @@
         <div class="section-label">06 / LET'S TALK</div>
         <p class="contact-overline">HAVE A PROJECT IN MIND?</p>
         <h2>Let's make your next <span>digital move.</span></h2>
-        <p class="contact-copy">Tell us what you are building, what needs improving or where you want your business to go. We'll take it from there.</p>
-        <a class="button button-light" id="whatsapp-link" href="https://wa.me/2347065500711" target="_blank" rel="noopener noreferrer">Start a WhatsApp Conversation <span aria-hidden="true">↗</span></a>
+        <p class="contact-copy">Tell us what you are building, what needs improving or where you want your business to go. Share a few details below and we'll help you plan the next step.</p>
+        <form class="enquiry-form" id="enquiry-form">
+          <div class="form-heading"><span>PROJECT ENQUIRY</span><p>Tell us a little about your project. Fields marked * are required.</p></div>
+          <div class="form-grid">
+            <label>Full name *<input type="text" name="name" autocomplete="name" placeholder="Your full name" required maxlength="100"></label>
+            <label>Business / organisation<input type="text" name="business" autocomplete="organization" placeholder="Your business name" maxlength="120"></label>
+            <label>Email address *<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required maxlength="160"></label>
+            <label>Country *<input type="text" name="country" autocomplete="country-name" placeholder="e.g. Nigeria, United Kingdom" required maxlength="80"></label>
+            <label>Service required *
+              <select name="service" required>
+                <option value="">Choose a service</option>
+                <option>Website Development</option>
+                <option>E-commerce Solutions</option>
+                <option>Brand & Graphic Design</option>
+                <option>Website Maintenance</option>
+                <option>Other / Not sure yet</option>
+              </select>
+            </label>
+            <label>Estimated budget
+              <select name="budget">
+                <option value="Not sure yet">Not sure yet</option>
+                <option>Below $200 / ₦75,000</option>
+                <option>$200–$500 / ₦75,000–₦200,000</option>
+                <option>$500–$1,000 / ₦200,000–₦500,000</option>
+                <option>Above $1,000 / Above ₦500,000</option>
+              </select>
+            </label>
+            <label class="form-full">Tell us about your project *<textarea name="details" rows="5" placeholder="What does your business do, what do you need, and what would you like the project to achieve?" required maxlength="1500"></textarea></label>
+          </div>
+          <button class="button button-light enquiry-submit" type="submit">Continue to WhatsApp <span aria-hidden="true">↗</span></button>
+          <p class="form-note">Your details will be placed into a WhatsApp message for you to review and send. Nothing is sent automatically.</p>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <a class="text-link contact-direct" id="whatsapp-link" href="https://wa.me/2347065500711" target="_blank" rel="noopener noreferrer">Prefer a quick chat? Message FXM directly <span aria-hidden="true">↗</span></a>
         <p class="contact-small">FXM Digital Services · Nigeria and beyond</p>
       </div>
     </section>
