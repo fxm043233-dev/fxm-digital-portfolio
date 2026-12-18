@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fxm043233-dev.github.io/fxm-digital-portfolio/sitemap.xml
