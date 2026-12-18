@@ -25,6 +25,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://fxm043233-dev.github.io/fxm-digital-portfolio/website-maintenance.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://fxm043233-dev.github.io/fxm-digital-portfolio/privacy.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
