@@ -337,3 +337,34 @@ p { color: var(--silver); }
 
 /* Privacy policy footer link */
 .footer-bottom a{color:#b9c8d9;text-decoration:none;transition:color .2s ease}.footer-bottom a:hover,.footer-bottom a:focus-visible{color:#fff}
+
+
+/* Portfolio case-study details */
+.project-details {
+  display: grid;
+  gap: 0;
+  margin-top: 17px;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.project-details li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .72rem;
+}
+.project-details strong {
+  color: #829bb5;
+  font-weight: 600;
+}
+.project-details span {
+  color: #dce8f5;
+  text-align: right;
+}
+.project-note { line-height: 1.7; }
+@media (max-width: 760px) {
+  .project-details li { font-size: .75rem; }
+}
