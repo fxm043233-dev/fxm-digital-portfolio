@@ -13,3 +13,15 @@
 .account-overview-stats b{font:700 15px Manrope;color:var(--text)}
 .account-edit-btn{margin-top:13px;padding:0}
 @media(max-width:520px){.account-overview{padding:15px}.account-overview-stats{gap:8px}.account-overview-stats b{font-size:12px}.account-overview-stats small{font-size:7px}}
+
+.advanced-metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.advanced-metrics .metric{min-height:108px}
+.report-month-label{display:grid;gap:5px;font-size:8px;letter-spacing:1px;color:var(--muted)}
+.report-month-label input{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:7px;padding:8px;font:11px 'DM Sans'}
+.monthly-report-panel{display:grid;gap:17px}
+.report-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.report-summary-grid div{display:grid;gap:7px}
+.report-summary-grid small{font-size:8px;letter-spacing:1px;color:var(--muted)}
+.report-summary-grid b{font:700 17px Manrope}
+@media(max-width:900px){.advanced-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.report-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.monthly-report-panel .panel-head{align-items:flex-start;gap:10px;flex-wrap:wrap}}
