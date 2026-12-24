@@ -18,7 +18,7 @@ function rrCalc(){const e=Number($('rmEntry').value),s=Number($('rmSL').value),t
 $('rmDailyLimit').value=localStorage.getItem('fxm-daily-loss-limit')||'';
 $('rmMaxRisk').value=localStorage.getItem('fxm-max-risk-percent')||'';
 $('rmCalcBalance').value=Number(localStorage.getItem('fxm-starting-balance')||0)||'';
-$('rmSave').addEventListener('click',()=>{const daily=readNum('rmDailyLimit'),risk=readNum('rmMaxRisk');localStorage.setItem('fxm-daily-loss-limit',String(daily));localStorage.setItem('fxm-max-risk-percent',String(risk));refresh();if(window.alert)alert('Risk limits saved on this browser.')});
+$('rmSave').addEventListener('click',()=>{const daily=readNum('rmDailyLimit'),risk=readNum('rmMaxRisk');localStorage.setItem('fxm-daily-loss-limit',String(daily));localStorage.setItem('fxm-max-risk-percent',String(risk));refresh();window.alert('Risk limits saved on this browser.')});
 ['rmCalcBalance','rmCalcRisk','rmStopPips','rmPipValue'].forEach(id=>$(id).addEventListener('input',positionCalc));
 ['rmEntry','rmSL','rmTP'].forEach(id=>$(id).addEventListener('input',rrCalc));
 document.querySelectorAll('.nav-link[data-page="risk"]').forEach(b=>b.addEventListener('click',()=>{refresh();positionCalc();rrCalc()}));
