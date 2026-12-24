@@ -6,7 +6,7 @@
 <title>FXM Trade Journal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="trade-journal.css">
+<link rel="stylesheet" href="trade-journal.css?v=20261224account2">
 </head>
 <body>
 <div class="app-shell">
@@ -29,6 +29,15 @@
 <header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow">PERSONAL PERFORMANCE WORKSPACE</div><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><span class="today" id="today"></span><button class="icon-btn" id="themeBtn" title="Switch theme">☼</button><button class="primary-btn" id="newTradeBtn">＋ <span>Log trade</span></button></div></header>
 <section class="page active" id="page-overview">
 <div class="welcome-row"><div><h2>Trade with clarity.</h2><p>Your process is the edge. Review it, refine it, repeat.</p></div><span class="period-chip">ALL-TIME OVERVIEW</span></div>
+<div class="account-overview panel">
+ <div class="account-overview-head"><div><span class="account-kicker">TRADING ACCOUNT</span><h3 id="dashboardAccountName">My trading account</h3><p id="dashboardBrokerName">Broker not set</p></div><span class="account-status" id="dashboardAccountType">DEMO</span></div>
+ <div class="account-overview-stats">
+  <div><small>PLATFORM</small><b id="dashboardPlatform">MT5</b></div>
+  <div><small>STARTING BALANCE</small><b id="dashboardStartingBalance">$0.00</b></div>
+  <div><small>CURRENT BALANCE</small><b id="dashboardCurrentBalance">$0.00</b></div>
+ </div>
+ <button class="text-btn account-edit-btn" data-goto="settings">Edit account details →</button>
+</div>
 <div class="metric-grid">
  <article class="metric"><div class="metric-head">Net P&amp;L <span>↗</span></div><strong id="mNet">$0.00</strong><small id="mNetHint">Your realised result</small></article>
  <article class="metric"><div class="metric-head">Account balance <span>◉</span></div><strong id="mBalance">$0.00</strong><small id="mBalanceHint">Starting balance + realised P&amp;L</small></article>
@@ -52,6 +61,6 @@
 </main></div>
 <div class="modal-backdrop" id="tradeModal"><form class="modal" id="tradeForm"><div class="modal-head"><div><div class="eyebrow">TRADE RECORD</div><h2 id="modalTitle">Log a trade</h2></div><button type="button" class="icon-btn" id="closeModal">×</button></div><input type="hidden" id="tradeId"><div class="form-grid"><label>Market / pair *<input id="market" required placeholder="e.g. EURUSD"></label><label>Direction *<select id="direction" required><option>Buy</option><option>Sell</option></select></label><label>Trade date & time *<input id="tradeDate" type="datetime-local" required></label><label>Session<select id="session"><option>London</option><option>New York</option><option>Asian</option><option>Overlap</option><option>Other</option></select></label><label>Entry price<input id="entry" type="number" step="any" placeholder="0.00000"></label><label>Stop loss<input id="stop" type="number" step="any" placeholder="Optional"></label><label>Take profit<input id="target" type="number" step="any" placeholder="Optional"></label><label>Exit price<input id="exit" type="number" step="any" placeholder="Optional"></label><label>Risk amount *<input id="risk" type="number" min="0" step="any" required placeholder="Amount risked"></label><label>Profit / loss *<input id="pnl" type="number" step="any" required placeholder="Use negative number for loss"></label><label>Lot size<input id="lots" type="number" min="0" step="any" placeholder="Optional"></label><label>Setup / strategy<input id="setup" placeholder="e.g. BOS + retest"></label><label>Outcome<select id="outcome"><option>Win</option><option>Loss</option><option>Breakeven</option><option>Open</option></select></label><label>Followed my plan?<select id="followed"><option value="yes">Yes</option><option value="no">No</option><option value="partial">Partially</option></select></label><label class="span-two">Reason for entry<textarea id="reason" rows="2" placeholder="What confluence did you see?"></textarea></label><label class="span-two">Review / lesson<textarea id="lesson" rows="2" placeholder="What went well? What can improve?"></textarea></label><label class="span-two">Chart screenshots<input type="file" id="screenshots" accept="image/*" multiple><small class="muted">Images are stored in this browser. Keep file sizes sensible.</small><div id="imagePreview" class="image-preview"></div></label></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelTrade">Cancel</button><button type="submit" class="primary-btn">Save trade</button></div></form></div>
 <div class="toast" id="toast"></div>
-<script src="trade-journal.js?v=20261224account1"></script>
+<script src="trade-journal.js?v=20261224account2"></script>
 <script src="risk-management.js?v=20261224account1"></script>
 </body></html>
